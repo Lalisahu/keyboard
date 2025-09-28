@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Advanced Light Keyboard</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --key:#111827;
+    --key-edge:#0b1220;
+    --text:#e6eef8;
+    --accent1: linear-gradient(135deg,#7c3aed,#06b6d4);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(7,10,21,0.6), transparent 10%),
+      radial-gradient(900px 500px at 90% 90%, rgba(9,14,28,0.5), transparent 10%),
+      var(--bg);
+    font-family: Inter, system-ui, Arial;
+    color:var(--text);
+  }
+
+  .keyboard-wrap{
+    width: 960px;
+    max-width: 96%;
+    padding:28px;
+    border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 20px 50px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:10px 0;
+  }
+
+  .key{
+    user-select:none;
+    -webkit-user-select:none;
+    width:64px;
+    height:64px;
+    border-radius:10px;
+    background: linear-gradient(180deg, #0f1724, #0b1220);
+    border:1px solid rgba(255,255,255,0.04);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    letter-spacing:1px;
+    box-shadow:
+      0 6px 14px rgba(2,6,23,0.6),
+      inset 0 -6px 18px rgba(255,255,255,0.01);
+    position:relative;
+    transition: transform .08s ease, box-shadow .12s ease;
+    cursor:pointer;
+  }
+
+  .key.small{ width:48px; height:48px; font-size:14px; border-radius:8px; }
+  .key.wide{ width:120px; border-radius:12px; font-size:16px; }
+  .key.space{ width:420px; border-radius:14px; height:56px; }
+
+  /* Lighting effect */
+  .key::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    opacity:0;
+    transition: opacity .18s ease, transform .28s cubic-bezier(.2,.9,.3,1);
+    transform: scale(.9);
+    background: radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,0.06), transparent 12%),
+                linear-gradient(90deg, rgba(124,58,237,0.14), rgba(6,182,212,0.08));
+    mix-blend-mode: screen;
+    box-shadow: 0 0 32px rgba(124,58,237,0.18), 0 0 64px rgba(6,182,212,0.06);
+  }
+
+  /* active (lit) */
+  .key.active{
+    transform: translateY(2px) scale(0.995);
+    box-shadow: 0 10px 30px rgba(6,10,20,0.6);
+  }
+  .key.active::after{
+    opacity:1;
+    transform: scale(1);
+  }
+
+  /* Animated colored ripple */
+  .ripple{
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    pointer-events:none;
+    transform: translate(-50%,-50%) scale(0.4);
+    opacity:0.9;
+    animation: ripple 700ms forwards;
+    background: conic-gradient(from 90deg, #7c3aed, #06b6d4, #f97316, #7c3aed);
+    filter: blur(6px);
+  }
+  @keyframes ripple{
+    to{
+      transform: translate(-50%,-50%) scale(6);
+      opacity:0;
+    }
+  }
+
+  /* top label */
+  .title{
+    text-align:center;
+    margin-bottom:12px;
+    font-weight:600;
+    letter-spacing:0.6px;
+  }
+
+  /* small helper */
+  .hint{ text-align:center; margin-top:14px; opacity:0.6; font-size:13px; }
+
+  /* responsive */
+  @media (max-width:640px){
+    .key{ width:44px; height:44px; font-size:14px; }
+    .key.space{ width:260px; height:44px; }
+  }
+</style>
+</head>
+<body>
+  <div class="keyboard-wrap" id="keyboardWrap">
+    <div class="title">Advanced Light Keyboard — दबाएं कोई भी key</div>
+
+    <div class="row" id="row1">
+      <!-- QWERTY row -->
+      <div class="key" data-key="`">~</div>
+      <div class="key" data-key="1">1</div>
+      <div class="key" data-key="2">2</div>
+      <div class="key" data-key="3">3</div>
+      <div class="key" data-key="4">4</div>
+      <div class="key" data-key="5">5</div>
+      <div class="key" data-key="6">6</div>
+      <div class="key" data-key="7">7</div>
+      <div class="key" data-key="8">8</div>
+      <div class="key" data-key="9">9</div>
+      <div class="key" data-key="0">0</div>
+      <div class="key" data-key="-">-</div>
+      <div class="key" data-key="=">=</div>
+      <div class="key small" data-key="backspace">⌫</div>
+    </div>
+
+    <div class="row" id="row2">
+      <div class="key wide small" data-key="tab">Tab</div>
+      <div class="key" data-key="q">Q</div>
+      <div class="key" data-key="w">W</div>
+      <div class="key" data-key="e">E</div>
+      <div class="key" data-key="r">R</div>
+      <div class="key" data-key="t">T</div>
+      <div class="key" data-key="y">Y</div>
+      <div class="key" data-key="u">U</div>
+      <div class="key" data-key="i">I</div>
+      <div class="key" data-key="o">O</div>
+      <div class="key" data-key="p">P</div>
+      <div class="key" data-key="[">[</div>
+      <div class="key" data-key="]">]</div>
+      <div class="key" data-key="\\">\</div>
+    </div>
+
+    <div class="row" id="row3">
+      <div class="key wide small" data-key="caps">Caps</div>
+      <div class="key" data-key="a">A</div>
+      <div class="key" data-key="s">S</div>
+      <div class="key" data-key="d">D</div>
+      <div class="key" data-key="f">F</div>
+      <div class="key" data-key="g">G</div>
+      <div class="key" data-key="h">H</div>
+      <div class="key" data-key="j">J</div>
+      <div class="key" data-key="k">K</div>
+      <div class="key" data-key="l">L</div>
+      <div class="key" data-key=";">;</div>
+      <div class="key" data-key="'">'</div>
+      <div class="key wide small" data-key="enter">Enter</div>
+    </div>
+
+    <div class="row" id="row4">
+      <div class="key wide small" data-key="shift">Shift</div>
+      <div class="key" data-key="z">Z</div>
+      <div class="key" data-key="x">X</div>
+      <div class="key" data-key="c">C</div>
+      <div class="key" data-key="v">V</div>
+      <div class="key" data-key="b">B</div>
+      <div class="key" data-key="n">N</div>
+      <div class="key" data-key="m">M</div>
+      <div class="key" data-key=",">,</div>
+      <div class="key" data-key=".">.</div>
+      <div class="key" data-key="/">/</div>
+      <div class="key wide small" data-key="shift2">Shift</div>
+    </div>
+
+    <div class="row" id="row5" style="margin-top:18px;">
+      <div class="key small" data-key="ctrl">Ctrl</div>
+      <div class="key small" data-key="win">Win</div>
+      <div class="key small" data-key="alt">Alt</div>
+      <div class="key space" data-key=" ">Space</div>
+      <div class="key small" data-key="altgr">AltGr</div>
+      <div class="key small" data-key="fn">Fn</div>
+      <div class="key small" data-key="ctrl2">Ctrl</div>
+    </div>
+
+    <div class="hint">Physical keyboard दबाने पर भी virtual key light होगा. Mouse/touch से भी दबाइए।</div>
+  </div>
+
+<script>
+(function(){
+  const keys = Array.from(document.querySelectorAll('.key'));
+  const keyMap = new Map(); // map from normalized key to element(s)
+  keys.forEach(k => {
+    const name = String(k.dataset.key || '').toLowerCase();
+    if(!keyMap.has(name)) keyMap.set(name, []);
+    keyMap.get(name).push(k);
+  });
+
+  // Helper: normalize event.key to match dataset
+  function normKey(k){
+    if(!k) return '';
+    // special: Backspace, Enter, Shift, Control etc.
+    const lower = String(k).toLowerCase();
+    // Map some key names to our dataset keys:
+    if(lower === 'backspace') return 'backspace';
+    if(lower === 'tab') return 'tab';
+    if(lower === 'capslock' || lower === 'caps') return 'caps';
+    if(lower === 'enter') return 'enter';
+    if(lower === 'shift') return 'shift'; // both shifts map to shift
+    if(lower === 'control') return 'ctrl';
+    if(lower === 'alt') return 'alt';
+    if(lower === 'meta') return 'win';
+    if(lower === ' ') return ' ';
+    // for single characters like 'a' or punctuation return as-is
+    return lower;
+  }
+
+  function lightKeyByName(name, pointerX=null, pointerY=null){
+    if(!name) return;
+    const els = keyMap.get(name);
+    if(!els) return;
+    els.forEach(el => {
+      el.classList.add('active');
+      // create ripple at pointer position relative to key
+      if(pointerX !== null && pointerY !== null){
+        const rect = el.getBoundingClientRect();
+        const rx = pointerX - rect.left;
+        const ry = pointerY - rect.top;
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = rx + 'px';
+        r.style.top = ry + 'px';
+        el.appendChild(r);
+        // remove ripple after animation
+        setTimeout(()=> r.remove(), 750);
+      } else {
+        // center ripple
+        const rect = el.getBoundingClientRect();
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        r.style.left = (rect.width/2) + 'px';
+        r.style.top = (rect.height/2) + 'px';
+        el.appendChild(r);
+        setTimeout(()=> r.remove(), 750);
+      }
+    });
+  }
+
+  function clearKeyByName(name){
+    const els = keyMap.get(name);
+    if(!els) return;
+    els.forEach(el => el.classList.remove('active'));
+  }
+
+  // Physical keyboard events
+  window.addEventListener('keydown', (e) => {
+    // ignore repeated to avoid spamming ripple every frame; but still keep active class
+    if(e.repeat) return;
+    const n = normKey(e.key);
+    lightKeyByName(n, null, null);
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const n = normKey(e.key);
+    clearKeyByName(n);
+  });
+
+  // Mouse / touch on virtual keys
+  keys.forEach(k => {
+    k.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      const name = String(k.dataset.key || '').toLowerCase();
+      // pointer coordinates for ripple
+      lightKeyByName(name, ev.clientX, ev.clientY);
+      // remove active after short time (simulate release)
+      setTimeout(()=> clearKeyByName(name), 220);
+      // optional: create a synthetic keydown/up on window (if you want to capture input)
+      // const synthetic = new KeyboardEvent('keydown', {key: name.length===1?name:name, bubbles:true});
+      // window.dispatchEvent(synthetic);
+    });
+    // make sure pointerup outside also clears
+    k.addEventListener('pointerup', (ev) => {
+      const name = String(k.dataset.key || '').toLowerCase();
+      clearKeyByName(name);
+    });
+    k.addEventListener('pointerleave', (ev) => {
+      const name = String(k.dataset.key || '').toLowerCase();
+      clearKeyByName(name);
+    });
+  });
+
+  // Optional: release all on blur (if user switches tabs)
+  window.addEventListener('blur', () => {
+    keys.forEach(k => k.classList.remove('active'));
+  });
+
+  // Bonus: show which physical key last pressed (tiny visual feedback in title)
+  const title = document.querySelector('.title');
+  window.addEventListener('keydown', (e) => {
+    title.textContent = `Pressed: ${e.key}`;
+    setTimeout(()=> title.textContent = 'Advanced Light Keyboard — दबाएं कोई भी key', 700);
+  });
+
+})();
+</script>
+</body>
+</html>
